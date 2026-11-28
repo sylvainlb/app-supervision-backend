@@ -105,7 +105,9 @@ services:
     volumes:
       - ../.build:/flows-app:ro
       - ../scripts/orce-entrypoint.sh:/usr/local/bin/orce-app-entrypoint.sh:ro
-      - ../config:/config:ro
+      # rw since E12 (POST /admin/model): the core model registry hot-writes /config/model.json
+      # (atomic write + .bak). The node-red code mounts stay read-only.
+      - ../config:/config
       # node-red-contrib-fap-ldp package (extension core, mounted read-only)
       - ../../fap-ldp/core/nodes:/data/node_modules/node-red-contrib-fap-ldp:ro
       # E11 model-injection ext (fap-ldp-mi-boot / fap-ldp-mi-admin nodes, v2 app store)
