@@ -87,6 +87,7 @@
    "pk": "slug",
    "owner": null,
    "published": false,
+   "internal": true,
    "tombstone": "deleted_at",
    "$comment": "Workstream 3 (app-ui-editor, app-store-spec v0.6 §1.4.3) — declarative stage of the app store: published component documents as LDP resources in /components/ (enbikepe { slug, sri, document }). Read: any authenticated pod user (ACL seed 142); write: admin (publication POST /components/). published=false → served over LDP to pod members, not exposed in the external data space (same regime as /features/). id = internal key for app.versions; the exposed IRI is the slug (/components/<slug>).",
    "fields": {
@@ -107,6 +108,7 @@
    "pk": "name",
    "owner": null,
    "published": false,
+   "internal": true,
    "tombstone": "deleted_at",
    "$comment": "Workstream 5 (pile IA, spec ch.4/5 appendix B) — local model registry, container /ai_models/, one resource per model. Read: any authenticated user (profiles pick a model); write: admin. NO credential (F1.4): endpoint/model_id only; secrets live in the ORCE service env. `name` is the exact value of cmp:model (e.g. ollama://mistral-small).",
    "fields": {
@@ -132,6 +134,7 @@
    "pk": "slug",
    "owner": "user_id",
    "published": false,
+   "internal": true,
    "tombstone": "deleted_at",
    "parent": "users",
    "parent_fk": "user_id",
